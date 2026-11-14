@@ -1,0 +1,180 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-champagne: var(--champagne);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.25rem;
+  --background: oklch(0.975 0.012 85);
+  --foreground: oklch(0.25 0.04 260);
+  --card: oklch(0.99 0.008 85);
+  --card-foreground: oklch(0.25 0.04 260);
+  --popover: oklch(0.99 0.008 85);
+  --popover-foreground: oklch(0.25 0.04 260);
+  --primary: oklch(0.27 0.06 262);
+  --primary-foreground: oklch(0.97 0.015 85);
+  --secondary: oklch(0.93 0.03 70);
+  --secondary-foreground: oklch(0.27 0.06 262);
+  --muted: oklch(0.94 0.018 80);
+  --muted-foreground: oklch(0.48 0.03 60);
+  --accent: oklch(0.72 0.11 80);
+  --accent-foreground: oklch(0.2 0.04 262);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.87 0.035 80);
+  --input: oklch(0.87 0.035 80);
+  --ring: oklch(0.72 0.11 80);
+  --gold: oklch(0.7 0.11 78);
+  --gold-soft: oklch(0.85 0.07 82);
+  --navy: oklch(0.22 0.055 262);
+  --navy-foreground: oklch(0.95 0.02 85);
+  --champagne: oklch(0.93 0.035 65);
+  --whatsapp: oklch(0.62 0.15 150);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; }
+}
+@utility eyebrow { font-size: 0.72rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+@utility gold-rule { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+@utility btn-gold { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.9rem 1.6rem; background: var(--gold); color: var(--navy); font-size:.8rem; letter-spacing:.18em; text-transform:uppercase; font-weight:500; transition: all .3s; &:hover { background: var(--gold-soft); transform: translateY(-2px); } }
+@utility btn-outline-gold { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.9rem 1.6rem; border:1px solid var(--gold); color: inherit; font-size:.8rem; letter-spacing:.18em; text-transform:uppercase; font-weight:500; transition: all .3s; &:hover { background: var(--gold); color: var(--navy); } }
+@utility btn-whatsapp { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.9rem 1.6rem; background: var(--whatsapp); color: oklch(1 0 0); font-size:.8rem; letter-spacing:.18em; text-transform:uppercase; font-weight:500; transition: all .3s; &:hover { filter: brightness(1.08); transform: translateY(-2px); } }
+@utility hero-bg { background: radial-gradient(ellipse at 70% 20%, color-mix(in oklab, var(--gold) 22%, transparent), transparent 55%), linear-gradient(160deg, var(--navy), oklch(0.17 0.045 262)); }
+@utility reveal { opacity:0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; &.in { opacity:1; transform:none; } }
+
+@utility hero-overlay { background: linear-gradient(90deg, color-mix(in oklab, var(--navy) 94%, transparent) 0%, color-mix(in oklab, var(--navy) 75%, transparent) 45%, color-mix(in oklab, var(--navy) 20%, transparent) 100%); }
+@utility hero-zoom { animation: heroZoom 14s ease-out forwards; }
+@utility anim-letter { opacity: 0; transform: translateY(100%); animation: letterUp .8s cubic-bezier(.2,.7,.2,1) forwards; }
+@utility anim-fade { opacity: 0; animation: fadeUp 1s ease forwards; }
+@utility anim-line { transform: scaleX(0); transform-origin: left; animation: lineGrow 1.2s ease forwards; }
+@keyframes heroZoom { from { transform: scale(1.15); } to { transform: scale(1); } }
+@keyframes letterUp { to { opacity: 1; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes lineGrow { to { transform: scaleX(1); } }
