@@ -1,0 +1,7 @@
+/node_modules/
+/dist/
+/freebuff-sites-build/
+/.designs-originals/
+/artifacts/
+*.log
+.DS_Store

@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --navy: 222 69% 14%;
+    --navy-soft: 221 63% 19%;
+    --gold: 42 54% 54%;
+    --gold-light: 42 68% 69%;
+    --gold-dark: 38 52% 42%;
+    --ivory: 40 55% 96%;
+    --cream: 40 41% 91%;
+    --ink: 240 27% 14%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ivory font-body text-ink antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: hsl(var(--gold) / 0.35);
+    color: hsl(var(--navy));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--gold));
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--cream));
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: hsl(var(--gold) / 0.65);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .gold-text {
+    @apply bg-gradient-to-br from-gold-light via-gold to-gold-dark bg-clip-text text-transparent;
+  }
+
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden px-[1.6rem] py-[0.9rem] text-[0.8rem] font-medium uppercase tracking-[0.18em] text-navy transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0;
+    background-image: linear-gradient(
+      100deg,
+      hsl(var(--gold-light)),
+      hsl(var(--gold)) 48%,
+      hsl(var(--gold-dark))
+    );
+    box-shadow: 0 16px 34px -18px hsl(var(--gold) / 0.85);
+  }
+
+  .btn-gold::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -45%;
+    width: 38%;
+    transform: skewX(-20deg);
+    opacity: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    transition: left 0.7s ease, opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .btn-gold:hover::after {
+    left: 120%;
+    opacity: 1;
+  }
+
+  .btn-outline {
+    @apply relative inline-flex items-center justify-center gap-2 border px-[1.6rem] py-[0.9rem] text-[0.8rem] font-medium uppercase tracking-[0.18em] text-ivory transition-all duration-300 hover:-translate-y-0.5;
+    border-color: hsl(var(--ivory) / 0.35);
+  }
+
+  .btn-outline:hover {
+    border-color: hsl(var(--gold));
+    background-color: hsl(var(--ivory) / 0.06);
+    color: hsl(var(--gold-light));
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 border px-[1.6rem] py-[0.9rem] text-[0.8rem] font-medium uppercase tracking-[0.18em] text-gold-light transition-all duration-300 hover:-translate-y-0.5;
+    border-color: hsl(var(--gold) / 0.55);
+  }
+
+  .btn-outline-gold:hover {
+    background-color: hsl(var(--gold) / 0.12);
+    border-color: hsl(var(--gold));
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 px-[1.6rem] py-[0.9rem] text-[0.8rem] font-medium uppercase tracking-[0.18em] text-white transition-all duration-300 hover:-translate-y-0.5;
+    background-color: #25d366;
+    box-shadow: 0 16px 34px -20px rgba(37, 211, 102, 0.9);
+  }
+
+  .btn-whatsapp:hover {
+    filter: brightness(1.08);
+  }
+
+  .hero-bg {
+    background-image: radial-gradient(
+        ellipse at 70% 20%,
+        hsl(var(--gold) / 0.22),
+        transparent 55%
+      ),
+      linear-gradient(160deg, hsl(var(--navy)), hsl(222 60% 8%));
+  }
+
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full border px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 hover:scale-[1.02] active:scale-[0.98];
+    border-color: hsl(var(--navy) / 0.22);
+    color: hsl(var(--navy));
+  }
+
+  .btn-ghost:hover {
+    border-color: hsl(var(--gold));
+    background-color: hsl(var(--gold) / 0.12);
+    color: hsl(var(--gold-dark));
+  }
+
+  .gold-hairline {
+    background-image: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.65), transparent);
+  }
+}
+
+@keyframes letterUp {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.anim-letter {
+  opacity: 0;
+  transform: translateY(100%);
+  animation: letterUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: translateY(0) scale(0.8);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-18px) scale(1.25);
+  }
+}
+
+@keyframes softFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
