@@ -5,3 +5,8 @@
 /artifacts/
 *.log
 .DS_Store
+
+# owner credentials (never commit)
+.dev.vars
+.secrets/
+/.wrangler/

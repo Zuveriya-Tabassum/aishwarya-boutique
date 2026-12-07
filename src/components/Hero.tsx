@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Instagram, MapPin, MessageCircle } from "lucide-react";
-import { INSTAGRAM_URL, MAPS_URL, whatsappLink } from "../lib/contact";
+import { whatsappLink } from "../lib/contact";
+import { useSite } from "../lib/site";
 
 const LINE_ONE = "Aishwarya".split("");
 const LINE_TWO = "Boutique".split("");
@@ -13,26 +14,27 @@ const SPARKLES = Array.from({ length: 14 }, (_, index) => ({
   size: index % 4 === 0 ? 5 : index % 3 === 0 ? 4 : 3,
 }));
 
-const SOCIALS = [
-  {
-    label: "Message us on WhatsApp",
-    href: whatsappLink(),
-    Icon: MessageCircle,
-  },
-  {
-    label: "Follow Aishwarya Boutique on Instagram",
-    href: INSTAGRAM_URL,
-    Icon: Instagram,
-  },
-  {
-    label: "Find Aishwarya Boutique on Google Maps",
-    href: MAPS_URL,
-    Icon: MapPin,
-  },
-];
-
 export default function Hero() {
   const reduce = useReducedMotion();
+  const { settings } = useSite();
+
+  const socials = [
+    {
+      label: "Message us on WhatsApp",
+      href: whatsappLink(undefined, settings.whatsapp),
+      Icon: MessageCircle,
+    },
+    {
+      label: "Follow Aishwarya Boutique on Instagram",
+      href: settings.instagram,
+      Icon: Instagram,
+    },
+    {
+      label: "Find Aishwarya Boutique on Google Maps",
+      href: settings.mapsUrl,
+      Icon: MapPin,
+    },
+  ];
 
   return (
     <section
@@ -153,7 +155,7 @@ export default function Hero() {
               Explore Designs
             </a>
             <a
-              href={whatsappLink()}
+              href={whatsappLink(undefined, settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-whatsapp w-full sm:w-auto"
@@ -170,7 +172,7 @@ export default function Hero() {
             className="mt-10 flex items-center gap-3"
           >
             <span className="text-[0.6rem] uppercase tracking-[0.4em] text-ivory/45">Reach Us</span>
-            {SOCIALS.map(({ label, href, Icon }) => (
+            {socials.map(({ label, href, Icon }) => (
               <a
                 key={label}
                 href={href}

@@ -6,22 +6,34 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 0.0.0.0 --port 3000"
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "dev:api": "wrangler dev --config wrangler.jsonc --port 8787",
+    "typecheck:worker": "tsc -p tsconfig.worker.json",
+    "build:worker": "esbuild src/worker/index.ts --bundle --format=esm --target=es2022 --platform=neutral --main-fields=browser,module,main --alias:crypto=./src/worker/crypto-shim.ts --outfile=freebuff-sites-build/worker.js",
+    "build:sites": "npm run build && npm run typecheck:worker && npm run build:worker && rm -rf freebuff-sites-build/assets && cp -R dist freebuff-sites-build/assets"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "framer-motion": "^11.11.17",
+    "jpeg-js": "^0.4.4",
     "lucide-react": "^0.469.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "upng-js": "^2.1.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@types/jpeg-js": "^0.3.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
+    "esbuild": "^0.28.2",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
     "typescript": "~5.6.3",
-    "vite": "^6.0.5"
+    "vite": "^6.0.5",
+    "wrangler": "^4.171.1"
   }
 }

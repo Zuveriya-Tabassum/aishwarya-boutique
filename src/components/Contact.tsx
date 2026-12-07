@@ -1,30 +1,34 @@
 import { ArrowUpRight, Instagram, MapPin, MessageCircle, Navigation } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Reveal from "./Reveal";
-import { INSTAGRAM_URL, MAPS_URL, MAP_EMBED, whatsappLink } from "../lib/contact";
-
-const TILES: { label: string; hint: string; href: string; Icon: LucideIcon }[] = [
-  {
-    label: "WhatsApp",
-    hint: "Tap to chat",
-    href: whatsappLink(),
-    Icon: MessageCircle,
-  },
-  {
-    label: "Instagram",
-    hint: "Tap to follow",
-    href: INSTAGRAM_URL,
-    Icon: Instagram,
-  },
-  {
-    label: "Our Shop",
-    hint: "Tap for directions",
-    href: MAPS_URL,
-    Icon: MapPin,
-  },
-];
+import { whatsappLink } from "../lib/contact";
+import { useSite } from "../lib/site";
+import SettingsEditor from "../owner/SettingsEditor";
 
 export default function Contact() {
+  const { settings } = useSite();
+
+  const TILES: { label: string; hint: string; href: string; Icon: LucideIcon }[] = [
+    {
+      label: "WhatsApp",
+      hint: "Tap to chat",
+      href: whatsappLink(undefined, settings.whatsapp),
+      Icon: MessageCircle,
+    },
+    {
+      label: "Instagram",
+      hint: "Tap to follow",
+      href: settings.instagram,
+      Icon: Instagram,
+    },
+    {
+      label: "Our Shop",
+      hint: "Tap for directions",
+      href: settings.mapsUrl,
+      Icon: MapPin,
+    },
+  ];
+
   return (
     <section id="contact" className="hero-bg relative overflow-hidden py-24 text-ivory">
       <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
@@ -47,7 +51,7 @@ export default function Contact() {
         <Reveal delay={0.24}>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <a
-              href={whatsappLink()}
+              href={whatsappLink(undefined, settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-whatsapp"
@@ -56,7 +60,7 @@ export default function Contact() {
               Chat on WhatsApp
             </a>
             <a
-              href={INSTAGRAM_URL}
+              href={settings.instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-outline-gold"
@@ -81,15 +85,17 @@ export default function Contact() {
                 </p>
                 <p className="mt-2 font-display text-2xl text-ivory">Aishwarya Boutique</p>
                 <address className="mt-2 text-sm not-italic leading-relaxed text-ivory/85">
-                  <span className="block">Smriti Vanam Park, 5th Line,</span>
-                  <span className="block">Opp. Guntur RTC Colony, Gandhi Nagar,</span>
-                  <span className="block">Guntur, Andhra Pradesh 522001</span>
+                  {settings.addressLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
                 </address>
               </div>
             </div>
 
             <a
-              href={MAPS_URL}
+              href={settings.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-gold mt-6 w-full shrink-0 md:mt-0 md:w-auto"
@@ -104,7 +110,7 @@ export default function Contact() {
           <div className="mt-4 overflow-hidden border border-gold/30">
             <iframe
               title="Map showing Aishwarya Boutique in Gandhi Nagar, Guntur"
-              src={MAP_EMBED}
+              src={settings.mapEmbed}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="h-64 w-full border-0 md:h-80"
@@ -141,6 +147,8 @@ export default function Contact() {
             </Reveal>
           ))}
         </div>
+
+        <SettingsEditor />
       </div>
     </section>
   );

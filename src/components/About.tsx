@@ -2,9 +2,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import Reveal from "./Reveal";
 import { whatsappLink } from "../lib/contact";
+import { useSite } from "../lib/site";
+import FounderPhotoControl from "../owner/FounderPhotoControl";
 
 export default function About() {
   const reduce = useReducedMotion();
+  const { settings } = useSite();
 
   return (
     <section
@@ -24,13 +27,14 @@ export default function About() {
         />
         <div className="relative overflow-hidden bg-cream">
           <img
-            src="/founder.jpg"
-            alt="Bindu, founder of Aishwarya Boutique, in her Guntur embroidery studio"
+            src={settings.founderImage}
+            alt="Aishwarya, founder of Aishwarya Boutique, in her Guntur embroidery studio"
             loading="lazy"
             width={700}
             height={711}
             className="aspect-[4/5] w-full object-cover object-top transition-transform duration-[1200ms] ease-out hover:scale-[1.03]"
           />
+          <FounderPhotoControl />
         </div>
       </motion.div>
 
@@ -43,7 +47,7 @@ export default function About() {
 
         <Reveal delay={0.08}>
           <h2 className="mt-4 font-display text-5xl font-medium leading-[1.02] tracking-tight text-navy md:text-6xl">
-            Bindu
+            Aishwarya
           </h2>
         </Reveal>
 
@@ -66,14 +70,15 @@ export default function About() {
         <Reveal delay={0.32}>
           <a
             href={whatsappLink(
-              "Hello Aishwarya Boutique, I would like to speak with Bindu about a personalised embroidery design.",
+              "Hello Aishwarya Boutique, I would like to speak with Aishwarya about a personalised embroidery design.",
+              settings.whatsapp,
             )}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-gold mt-8"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            Talk to Bindu
+            Talk to Aishwarya
           </a>
         </Reveal>
       </div>

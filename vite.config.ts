@@ -8,6 +8,10 @@ export default defineConfig({
     port: 3000,
     strictPort: false,
     allowedHosts: [".agent37.app", "localhost", "127.0.0.1"],
+    proxy: {
+      "/api": { target: "http://127.0.0.1:8787", changeOrigin: false },
+      "/media": { target: "http://127.0.0.1:8787", changeOrigin: false },
+    },
   },
   preview: {
     host: "0.0.0.0",

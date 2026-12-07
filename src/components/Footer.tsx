@@ -1,5 +1,6 @@
 import { Instagram, MapPin, MessageCircle } from "lucide-react";
-import { ADDRESS_LINE, INSTAGRAM_URL, MAPS_URL, whatsappLink } from "../lib/contact";
+import { whatsappLink } from "../lib/contact";
+import { useSite } from "../lib/site";
 
 const LINKS = [
   { label: "Home", id: "home" },
@@ -9,13 +10,27 @@ const LINKS = [
   { label: "Contact", id: "contact" },
 ];
 
-const SOCIALS = [
-  { label: "Message Aishwarya Boutique on WhatsApp", href: whatsappLink(), Icon: MessageCircle },
-  { label: "Follow Aishwarya Boutique on Instagram", href: INSTAGRAM_URL, Icon: Instagram },
-  { label: "Find Aishwarya Boutique on Google Maps", href: MAPS_URL, Icon: MapPin },
-];
-
 export default function Footer() {
+  const { settings } = useSite();
+
+  const socials = [
+    {
+      label: "Message Aishwarya Boutique on WhatsApp",
+      href: whatsappLink(undefined, settings.whatsapp),
+      Icon: MessageCircle,
+    },
+    {
+      label: "Follow Aishwarya Boutique on Instagram",
+      href: settings.instagram,
+      Icon: Instagram,
+    },
+    {
+      label: "Find Aishwarya Boutique on Google Maps",
+      href: settings.mapsUrl,
+      Icon: MapPin,
+    },
+  ];
+
   return (
     <footer className="bg-navy pb-24 pt-16 text-ivory md:pb-16">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 text-center sm:px-8">
@@ -56,7 +71,7 @@ export default function Footer() {
         </nav>
 
         <div className="flex items-center gap-4">
-          {SOCIALS.map(({ label, href, Icon }) => (
+          {socials.map(({ label, href, Icon }) => (
             <a
               key={label}
               href={href}
@@ -71,7 +86,7 @@ export default function Footer() {
         </div>
 
         <address className="mt-2 max-w-md text-[11px] not-italic leading-relaxed tracking-wide text-ivory/45">
-          {ADDRESS_LINE}
+          {settings.addressLines.join(" ")}
         </address>
 
         <p className="text-[11px] tracking-wide text-ivory/40">

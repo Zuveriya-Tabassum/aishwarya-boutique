@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Instagram, MapPin, Menu, MessageCircle, X } from "lucide-react";
-import { INSTAGRAM_URL, MAPS_URL, whatsappLink } from "../lib/contact";
+import { whatsappLink } from "../lib/contact";
+import { useSite } from "../lib/site";
+import LogoTrigger from "../owner/LogoTrigger";
 
 const LINKS = [
   { label: "Home", id: "home" },
@@ -13,16 +15,17 @@ const LINKS = [
   { label: "Contact", id: "contact" },
 ];
 
-const SOCIALS = [
-  { label: "Chat on WhatsApp", href: whatsappLink(), Icon: MessageCircle },
-  { label: "Follow on Instagram", href: INSTAGRAM_URL, Icon: Instagram },
-  { label: "Find us on Google Maps", href: MAPS_URL, Icon: MapPin },
-];
-
 export default function Header() {
+  const { settings } = useSite();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
+
+  const socials = [
+    { label: "Chat on WhatsApp", href: whatsappLink(undefined, settings.whatsapp), Icon: MessageCircle },
+    { label: "Follow on Instagram", href: settings.instagram, Icon: Instagram },
+    { label: "Find us on Google Maps", href: settings.mapsUrl, Icon: MapPin },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -142,7 +145,7 @@ export default function Header() {
             </nav>
 
             <motion.a
-              href={whatsappLink()}
+              href={whatsappLink(undefined, settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
@@ -156,7 +159,7 @@ export default function Header() {
             </motion.a>
 
             <div className="mt-6 flex items-center gap-2">
-              {SOCIALS.map(({ label, href, Icon }) => (
+              {socials.map(({ label, href, Icon }) => (
                 <a
                   key={label}
                   href={href}
@@ -189,7 +192,7 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8">
-        <a href="#home" className="flex items-center gap-3 leading-none" aria-label="Aishwarya Boutique — back to top">
+        <LogoTrigger className="flex items-center gap-3 leading-none">
           <img
             src="/logo.jpg"
             alt="Aishwarya Boutique logo"
@@ -205,7 +208,7 @@ export default function Header() {
               Boutique
             </span>
           </span>
-        </a>
+        </LogoTrigger>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
           {LINKS.map((link) => {
@@ -230,7 +233,7 @@ export default function Header() {
           })}
 
           <a
-            href={whatsappLink()}
+            href={whatsappLink(undefined, settings.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-outline-gold !py-2.5"
@@ -241,7 +244,7 @@ export default function Header() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <div className="flex items-center gap-1.5 sm:gap-2">
-            {SOCIALS.map(({ label, href, Icon }) => (
+            {socials.map(({ label, href, Icon }) => (
               <a
                 key={label}
                 href={href}

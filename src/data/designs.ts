@@ -4,13 +4,16 @@ export type DesignCategory =
   | "Peacock & Pastel"
   | "Sequin Work";
 
-export type DesignFilter = "All" | DesignCategory;
+export type DesignFilter = "All" | DesignCategory | (string & {});
 
 export interface Design {
   id: string;
   number: string;
-  category: DesignCategory;
+  category: string;
   image: string;
+  title?: string;
+  price?: string;
+  notes?: string;
 }
 
 const pad = (value: number) => String(value).padStart(2, "0");

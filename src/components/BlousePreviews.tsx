@@ -3,6 +3,7 @@ import { MessageCircle } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { blouseWhatsAppLink } from "../lib/contact";
+import { useSite } from "../lib/site";
 
 const SAMPLES = [
   {
@@ -28,6 +29,8 @@ const SAMPLES = [
 ];
 
 export default function BlousePreviews() {
+  const { settings } = useSite();
+
   return (
     <section className="relative overflow-hidden bg-navy py-24 text-ivory">
       <div
@@ -74,7 +77,7 @@ export default function BlousePreviews() {
                   {sample.caption}
                 </h3>
                 <a
-                  href={blouseWhatsAppLink(sample.caption)}
+                  href={blouseWhatsAppLink(sample.caption, settings.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-2 inline-flex w-fit items-center gap-2 text-[0.68rem] uppercase tracking-[0.15em] text-gold-light transition-colors duration-300 hover:text-gold"

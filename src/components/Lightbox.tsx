@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, MessageCircle, X } from "lucide-react";
 import type { Design } from "../data/designs";
 import { designWhatsAppLink } from "../lib/contact";
+import { useSite } from "../lib/site";
 
 interface LightboxProps {
   designs: Design[];
@@ -12,6 +13,7 @@ interface LightboxProps {
 }
 
 export default function Lightbox({ designs, index, onClose, onNavigate }: LightboxProps) {
+  const { settings } = useSite();
   const closeRef = useRef<HTMLButtonElement>(null);
   const isOpen = index !== null;
   const design = index !== null ? designs[index] : undefined;
@@ -89,6 +91,8 @@ export default function Lightbox({ designs, index, onClose, onNavigate }: Lightb
               key={design.id}
               src={design.image}
               alt={`Embroidery design ${design.number} — ${design.category} work`}
+              width={1000}
+              height={1250}
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
@@ -108,8 +112,18 @@ export default function Lightbox({ designs, index, onClose, onNavigate }: Lightb
                 {design.category}
               </p>
 
+              {design.title ? (
+                <p className="mt-2 font-display text-lg text-gold-light">{design.title}</p>
+              ) : null}
+              {design.price ? (
+                <p className="mt-1 text-sm text-ivory/75">{design.price}</p>
+              ) : null}
+              {design.notes ? (
+                <p className="mt-2 text-xs leading-relaxed text-ivory/60">{design.notes}</p>
+              ) : null}
+
               <a
-                href={designWhatsAppLink(design.number, design.category)}
+                href={designWhatsAppLink(design.number, design.category, settings.whatsapp)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-gold mt-5 text-xs sm:text-sm"

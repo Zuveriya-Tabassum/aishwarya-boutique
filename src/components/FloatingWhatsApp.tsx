@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { whatsappLink } from "../lib/contact";
+import { useSite } from "../lib/site";
 
 export default function FloatingWhatsApp() {
+  const { settings } = useSite();
   const [visible, setVisible] = useState(false);
   const reduce = useReducedMotion();
 
@@ -17,7 +19,7 @@ export default function FloatingWhatsApp() {
       {visible && (
         <>
           <motion.a
-            href={whatsappLink()}
+            href={whatsappLink(undefined, settings.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Enquire with Aishwarya Boutique on WhatsApp"
@@ -32,7 +34,7 @@ export default function FloatingWhatsApp() {
           </motion.a>
 
           <motion.a
-            href={whatsappLink()}
+            href={whatsappLink(undefined, settings.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Enquire with Aishwarya Boutique on WhatsApp"

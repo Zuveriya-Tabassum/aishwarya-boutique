@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aishwarya-boutique-local",
+  "main": "freebuff-sites-build/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "freebuff-sites-build/assets",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aishwarya-local",
+      "database_id": "00000000-0000-0000-0000-000000000001"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "aishwarya-local"
+    }
+  ]
+}
